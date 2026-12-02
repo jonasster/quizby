@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/images/banner.jpg" alt="Quizby. A quiz builder for Moodle." width="100%">
+  <img src="docs/images/banner.png" alt="Quizby, part of Toodls. Questions in. Quiz out. Self-hosted quiz building with a question bank: a quiz backup or Moodle XML for Moodle 4.5 and 5.x, runs on Docker, Node or Cloudflare Workers, GPL v3 licence. Moodle gets a quiz activity (quiz.mbz)." width="100%">
 </p>
 
 <p align="center">
