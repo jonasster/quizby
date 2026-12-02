@@ -22,7 +22,7 @@ const reviewBits = (m: { during: boolean; immediately: boolean; later: boolean; 
   (m.during ? 0x10000 : 0) | (m.immediately ? 0x1000 : 0) | (m.later ? 0x100 : 0) | (m.afterClose ? 0x10 : 0);
 
 // Fixed ids for the one-activity backup. Restore maps every id to a new one; they only need to agree inside the file.
-const ID = { quiz: 1, module: 1, context: 100, section: 1, topCat: 1, courseGradeItem: 1, quizGradeItem: 2, gradeCategory: 1 };
+const ID = { quiz: 1, module: 1, context: 100, section: 1, topCat: 1, courseGradeItem: 1, quizGradeItem: 2, gradeCategory: 1, firstTag: 900_000_001 };
 
 interface FileRow { id: number; component: string; area: string; itemid: number; filename: string | null; data: Uint8Array | null; mimetype: string | null; hash: string }
 
@@ -44,7 +44,10 @@ export async function buildMbz(bundle: ExportBundle, filename = 'quizby-quiz.mbz
   const catNum = (id: string) => num.get('cat', id, ID.topCat + 1);
   const qNum = (entryId: string) => num.get('question', entryId);
   // One id per tag name: a random slot's tag filter names tags by these ids, and restore maps them to Moodle's tags.
-  const tagNum = (name: string) => num.get('tag', name.trim().toLowerCase());
+  // Moodle 5.x only records that mapping when the restored tag's id differs from the backup's (restore_stepslib
+  // process_tag), and drops the filter without it. Ids from 1 up would match a new site's first tags, so they
+  // start high instead.
+  const tagNum = (name: string) => num.get('tag', name.trim().toLowerCase(), ID.firstTag);
   const byEntry = new Map(bundle.questions.map((q) => [q.entryId, q]));
   const knownCats = new Set(bundle.categories.map((c) => c.id));
   for (const q of bundle.questions) {

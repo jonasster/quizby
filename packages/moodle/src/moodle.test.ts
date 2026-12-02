@@ -57,6 +57,16 @@ describe('quiz backup (.mbz)', async () => {
     expect(quiz).toMatch(/<mingrade>0\.00000<\/mingrade>\s*<maxgrade>14\.00000<\/maxgrade>/);
   });
 
+  it('numbers tags high, so Moodle 5.x maps a tag filter on a site whose first tags have low ids', async () => {
+    const b = sampleBundle();
+    const slot = b.quiz.sections[1].pages[0].slots[0];
+    if (slot.kind !== 'random') throw new Error('expected a random slot');
+    slot.tags = ['Week3'];
+    const tagged = unzip(await buildMbz(b, 'fixture.mbz', 1795900000));
+    expect(text(tagged, 'questions.xml')).toContain('<tag id="900000001">');
+    expect(text(tagged, 'activities/quiz_1/quiz.xml')).toContain('900000001,week3');
+  });
+
   it('keeps every question in the quiz context and points random slots at their category', () => {
     expect([...questions.matchAll(/<contextlevel>(\d+)<\/contextlevel>/g)].every((m) => m[1] === '70')).toBe(true);
     const sets = [...quiz.matchAll(/<filtercondition>([^<]+)<\/filtercondition>/g)].map((m) => JSON.parse(m[1].replace(/&quot;/g, '"')));
