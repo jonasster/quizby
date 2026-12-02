@@ -3,6 +3,7 @@ import type { Slot } from '@quizby/schema';
 import { api, type Pool } from '../api';
 import { useI18n } from '../i18n';
 import type { CardAction } from './QuestionCard';
+import { Dice } from './Dice';
 
 type RandomSlot = Extract<Slot, { kind: 'random' }>;
 
@@ -53,7 +54,7 @@ export function RandomCard({ number, label, slot, draws, exclude, onChange, onAc
           <button type="button" className="icon-btn" onClick={() => onAction('remove')} aria-label={t.removeQuestion} title={t.removeQuestion}>✕</button>
         </div>
       </header>
-      <p className="random-dice" aria-hidden="true">⚄</p>
+      <Dice className="random-dice" />
       <p>{t.randomInfo}{pool && <> <span className="help">{f(t.randomBank, { bank: pool.category.bankName })}</span></>}</p>
       {error && <p className="error">{f(t.error, { message: error })}</p>}
       {pool && (

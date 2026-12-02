@@ -317,7 +317,8 @@ kbd { font: 500 11px var(--mono); padding: 2px 6px; border-radius: 6px; backgrou
 
 /* random slot card */
 .qcard.random { background: repeating-linear-gradient(135deg, var(--shell) 0 14px, var(--arrange-tint) 14px 15px); }
-.random-dice { position: absolute; right: 22px; bottom: 10px; font-size: 44px; line-height: 1; color: var(--arrange); opacity: .35; margin: 0; }
+.random-dice { position: absolute; right: 22px; bottom: 10px; font-size: 44px; color: var(--arrange); opacity: .35; }
+.outline-dice { vertical-align: -.125em; margin-right: .35em; }
 .random-facts { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 2px; font-size: 14px; }
 
 /* version and source above a fixed question */

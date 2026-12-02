@@ -2,6 +2,7 @@ import { useState, type KeyboardEvent } from 'react';
 import { htmlToText, type LayoutItem } from '@quizby/schema';
 import type { QuestionDraft } from '../api';
 import { useI18n } from '../i18n';
+import { Dice } from './Dice';
 import { isAuthored, TYPE_META } from './types';
 
 interface Props {
@@ -38,7 +39,7 @@ export function Outline({ items, labels, questions, onMove, onGo }: Props) {
           const startsPage = i === 0 || item.newPage;
           if (startsPage) page++;
           const draft = item.slot.kind === 'question' ? questions[item.slot.entryId] : undefined;
-          const text = item.slot.kind === 'random' ? `⚄ ${t.randomShort}` : draft ? htmlToText(draft.content.text).replace(/\[\[\d+\]\]|\{#\d+\}/g, '…') || draft.content.name : '';
+          const text = item.slot.kind === 'random' ? t.randomShort : draft ? htmlToText(draft.content.text).replace(/\[\[\d+\]\]|\{#\d+\}/g, '…') || draft.content.name : '';
           const type = draft?.content.qtype;
           return (
             <li key={item.slot.id}
@@ -54,7 +55,7 @@ export function Outline({ items, labels, questions, onMove, onGo }: Props) {
               <button type="button" id={`outline-${i}`} className="outline-item" onClick={() => onGo(i)} onKeyDown={onKey(i)}
                 aria-describedby="outline-help">
                 <span className="outline-num" data-ink={item.slot.kind === 'random' ? 'arrange' : type && isAuthored(type) ? TYPE_META[type].ink : 'info'}>{labels[i]}</span>
-                <span className="outline-text">{text || f(t.questionN, { n: i + 1 })}</span>
+                <span className="outline-text">{item.slot.kind === 'random' && <Dice className="outline-dice" />}{text || f(t.questionN, { n: i + 1 })}</span>
               </button>
             </li>
           );
