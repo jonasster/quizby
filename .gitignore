@@ -1,0 +1,12 @@
+# Local test-Moodle secrets and generated output
+tools/moodle/.env
+spike/out/
+node_modules/
+dist/
+apps/server/data/
+apps/server/.env
+.env
+test-results/
+
+# Private notes (roadmap, reference illustrations): kept locally, not published
+docs/private/

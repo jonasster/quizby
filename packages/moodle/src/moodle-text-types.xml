@@ -1,0 +1,145 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+<!-- question: 754  -->
+  <question type="ddwtos">
+    <name>
+      <text>Drag words</text>
+    </name>
+    <questiontext format="html">
+      <text><![CDATA[<p>Plants make sugar by [[1]] in their [[2]].</p>]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text></text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <shuffleanswers>1</shuffleanswers>
+    <correctfeedback format="html">
+      <text>Right.</text>
+    </correctfeedback>
+    <partiallycorrectfeedback format="html">
+      <text>Partly.</text>
+    </partiallycorrectfeedback>
+    <incorrectfeedback format="html">
+      <text>No.</text>
+    </incorrectfeedback>
+    <shownumcorrect/>
+    <dragbox>
+      <text>photosynthesis</text>
+      <group>1</group>
+    </dragbox>
+    <dragbox>
+      <text>chloroplasts</text>
+      <group>2</group>
+    </dragbox>
+    <dragbox>
+      <text>respiration</text>
+      <group>1</group>
+      <infinite/>
+    </dragbox>
+  </question>
+
+<!-- question: 753  -->
+  <question type="gapselect">
+    <name>
+      <text>Select words</text>
+    </name>
+    <questiontext format="html">
+      <text><![CDATA[<p>The [[1]] holds the DNA and the [[2]] makes proteins.</p>]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text></text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <shuffleanswers>1</shuffleanswers>
+    <correctfeedback format="html">
+      <text>Right.</text>
+    </correctfeedback>
+    <partiallycorrectfeedback format="html">
+      <text>Partly.</text>
+    </partiallycorrectfeedback>
+    <incorrectfeedback format="html">
+      <text>No.</text>
+    </incorrectfeedback>
+    <shownumcorrect/>
+    <selectoption>
+      <text>nucleus</text>
+      <group>1</group>
+    </selectoption>
+    <selectoption>
+      <text>ribosome</text>
+      <group>1</group>
+    </selectoption>
+    <selectoption>
+      <text>vacuole</text>
+      <group>1</group>
+    </selectoption>
+  </question>
+
+<!-- question: 756  -->
+  <question type="cloze">
+    <name>
+      <text>Cloze</text>
+    </name>
+    <questiontext format="html">
+      <text><![CDATA[<p>The capital of Denmark is {1:SHORTANSWER:=Copenhagen~%50%Kobenhavn#Nearly}. Cells keep DNA in the {2:MULTICHOICE:=nucleus#Yes~ribosome#No~vacuole}. g is {1:NUMERICAL:=9.81:0.05~%50%10:0} m/s².</p>]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text></text>
+    </generalfeedback>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+  </question>
+
+<!-- question: 755  -->
+  <question type="ordering">
+    <name>
+      <text>Order mitosis</text>
+    </name>
+    <questiontext format="html">
+      <text><![CDATA[<p>Put the phases of mitosis in order.</p>]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text></text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <layouttype>VERTICAL</layouttype>
+    <selecttype>ALL</selecttype>
+    <selectcount>2</selectcount>
+    <gradingtype>ABSOLUTE_POSITION</gradingtype>
+    <showgrading>SHOW</showgrading>
+    <numberingstyle>none</numberingstyle>
+    <correctfeedback format="html">
+      <text>Right.</text>
+    </correctfeedback>
+    <partiallycorrectfeedback format="html">
+      <text>Partly.</text>
+    </partiallycorrectfeedback>
+    <incorrectfeedback format="html">
+      <text>No.</text>
+    </incorrectfeedback>
+    <shownumcorrect>0</shownumcorrect>
+    <answer fraction="1" format="html">
+      <text>Prophase</text>
+    </answer>
+    <answer fraction="2" format="html">
+      <text>Metaphase</text>
+    </answer>
+    <answer fraction="3" format="html">
+      <text>Anaphase</text>
+    </answer>
+    <answer fraction="4" format="html">
+      <text>Telophase</text>
+    </answer>
+  </question>
+
+</quiz>

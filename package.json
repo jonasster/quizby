@@ -1,0 +1,24 @@
+{
+  "name": "quizby",
+  "private": true,
+  "license": "GPL-3.0-or-later",
+  "version": "0.0.0",
+  "description": "A quiz builder for Moodle with a great authoring experience.",
+  "packageManager": "pnpm@10.17.0",
+  "scripts": {
+    "dev": "pnpm --parallel --filter @quizby/server --filter @quizby/editor dev",
+    "build": "pnpm --filter @quizby/editor build",
+    "start": "pnpm --filter @quizby/server start",
+    "test": "vitest run",
+    "typecheck": "pnpm -r typecheck",
+    "moodle:test": "tsx scripts/moodle-restore-test.ts",
+    "moodle:calc": "tsx scripts/calc-probe.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "tsx": "^4.23.15",
+    "typescript": "^5.7.2",
+    "vitest": "^2.1.8"
+  },
+  "type": "module"
+}

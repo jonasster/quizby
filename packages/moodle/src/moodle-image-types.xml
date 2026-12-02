@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+<!-- question: 848  -->
+  <question type="ddimageortext">
+    <name>
+      <text>Label it</text>
+    </name>
+    <questiontext format="html">
+      <text><![CDATA[<p>Drag the labels onto the picture.</p>]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text></text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <shuffleanswers/>
+    <correctfeedback format="html">
+      <text>Right.</text>
+    </correctfeedback>
+    <partiallycorrectfeedback format="html">
+      <text>Partly.</text>
+    </partiallycorrectfeedback>
+    <incorrectfeedback format="html">
+      <text>No.</text>
+    </incorrectfeedback>
+    <shownumcorrect/>
+        <file name="dd-background.png" encoding="base64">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</file>
+
+    <drag>
+      <no>1</no>
+      <text>Nucleus</text>
+
+      <draggroup>1</draggroup>
+    </drag>
+    <drag>
+      <no>2</no>
+      <text>Membrane</text>
+
+      <draggroup>1</draggroup>
+      <infinite/>
+    </drag>
+    <drop>
+      <text>centre</text>
+      <no>1</no>
+      <choice>1</choice>
+      <xleft>150</xleft>
+      <ytop>100</ytop>
+    </drop>
+    <drop>
+      <text>edge</text>
+      <no>2</no>
+      <choice>2</choice>
+      <xleft>20</xleft>
+      <ytop>20</ytop>
+    </drop>
+    <hint format="html">
+      <text>Look at the middle.</text>
+      <shownumcorrect/>
+      <clearwrong/>
+    </hint>
+  </question>
+
+<!-- question: 849  -->
+  <question type="ddmarker">
+    <name>
+      <text>Mark it</text>
+    </name>
+    <questiontext format="html">
+      <text><![CDATA[<p>Put the markers on the parts.</p>]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text></text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <shuffleanswers/>
+    <showmisplaced/>
+    <correctfeedback format="html">
+      <text>Right.</text>
+    </correctfeedback>
+    <partiallycorrectfeedback format="html">
+      <text>Partly.</text>
+    </partiallycorrectfeedback>
+    <incorrectfeedback format="html">
+      <text>No.</text>
+    </incorrectfeedback>
+    <shownumcorrect/>
+        <file name="dd-background.png" encoding="base64">iVBORw0KGgoAAAANSUhEUgAAAZAAAAEECAIAAACJKvXOAAALBklEQVR4nO3dPW4bSROAYdrwWVb5XsAX2AtM5nhzn2Jzx87mAr6AL+CcPoZjA/6wIKDVR4o0f7p7qqqfJ9qFAYmyqVdVzRHnza+fP3YAGbzd+gEAXEuwgDQEC0hDsIA0BAtIQ7CANAQLSEOwgDQEC0hDsIA0BAtIQ7CANAQLSEOwgDQEC0hDsIA0BAtIQ7CANAQLSOPd1g+ABJ7efxjzifZfP4/5RCT1xk0oJjcsRq2I2swEawrpqnQfLStPsKqZpE3XU7FKBCu9AYVav3zaDbH89XfvT6FfqQnW7HkaFqOwUZOwRARrikilq9JWLROv4ASrYKEmydOAhOlXNIKVPlLyNCZh4hWBYCWLlDxFSJh4bUWwEnRKpMLGS7kGE6yIkVKojP0SrwEEK0qnRKpMvJSrH8HqQqcKU64NCdYGnTJMzRYvM1crgtWATqFcYwhW31QZpib023gZuO4mWPfQKa6hXM0J1m2kilvJVkOCdRWd4nHK9TjBeihVjqhoXi4nXBcI1j2p0il6l0u2XiVYx4xUDGbgup5g/Ueq2JBsXUOw/mX7Iw574gWzB0uqiEm2XjVvsKSK+GTryIzBkipyka15g3WuVq5UIGm29l8/76YxUbCkigKWubM1RbCkimKWWbNVPFhSRWHLfNmqHKxXa+WsihmytS/arJrBkipms8yRrbe7ctSKCa1fPjW8nXhYpSYsqYKl9KhVJ1intXJcxbSWk2zVaFaFYBmsYJJRK32wDFYwz6iVOFgGK5ht1MoaLIMVs92E9T7PJ7k1Rq2UlzWoFdzq9DWojBc9JAvW0/sPagUNm5UrW+92eUgVtTW8EGc5s2YePsXRnz69/5BlPUwzYakVtJJ3PcwRLLWCtpI2K8FKePT36Pp1aOJ0PYy/G4aesE5PBNUK2jr6ngp+DB83WNZAGGPNsx4GDZZawUhrkmZFDJZawXhrhmaFO3R3aAVbWcMfw8easNQKAh7D78IIFCy1giDWqM2KEiy1glDWkM0KESy1goDWeM3aPlhqBWGtwZq1cbDUCoJbIzVry2CpFaSwhmnW9ivhgV8ShMjWdu/VlTJYmy/DQLrv322CZRmEdNYAi+EGwVIrSGrdulmjg6VWkNq6abOGBkutoIB1u2a9nfxFByDR9++4YHlZEKp6GjVkDQqWZRCKWbdYDDd4Az/LINx099Ow1i+fBj/mEROWZRBm8NR/yOo+YVkGZ3Dlj1nDdT3r/w9Zvd9S+c2vnz+GBcvztZIHdwFPhqpPhn3PYPWdsCyD9bQ6s3j+OMpVzFPPIavjhGUZnKdT3z5+v+aD/PnPHxf+VLkqPUP2fZo1KFiei/VSdWWkbo2Xp0peS//FsFewjFdVU/Vgp64sl2xltPQfskZc1uDJV6NW3z5+b16rcx823RVJ7IZ8p3eZsIxX9VI15lOfTlt+2uWydB6yuk9YnnCpn3CdpqpzTj+dUSuXtfOQ1T5YLmXI62UdBqfqpaNPrVl5PbW+9r39SujFwRqD1S6Aow3RtJ5Fv5cLG09YxquMYtbq9JEYtTJq24SOZ1h+HqYQZA08x3qY0drtJCvKfQmJUKuw/wqOtGgfLKdXeUWuVZZHyLkhq+FWaMKa1/N4laUFz4/TYda0mgXLcXsu2b/nsz/+2Tw1GrK6TFiO24PLcnR1ymFWIj06YCWcWq5a5X3MxAqW4/ZE0h1dnXKYNe3R+wZ3zRlwBmEn3eSvfRPLX3/7556HlXBSecerGo+fzYLl9cEs6o1Xtb+uep4e3gobr4R3DOcN53lP3KnGk28fv19+k3jq3WzVSjiL2jWv/dXxTLCmU2O8qve1MCJYDrCAYcVoOWF5dTmsAtdeneOarPgalsFKCKQhWEAaglVf4X3wwFY4D8EC5giW33kGRv4WtAkLSEOwiit/gHXgGGsSggWkIVhAGoIFpCFYQBqCBaQhWEAaggWkIVhAGoIFpCFYQBqCBaQhWEAagjXL23rUvoXf81fnxgK1Nb6R6h3cUQ4YMWHtv35+/m/dAc552YeX3biVlRBIY7OV0FnDyL/qw8+3P//5o+Tb+DnAmocJC0hDsIApg+XcPazCFzfYB+NrWIZHg/XIgT8wm/1jxbASTqfSkFXpa+EagjWL2i/L1v7q6BUsx1gp1BhManwV5S3tDrDaBMsxVhZVx5CqX1c9+4ePvK2Ek8o+nmR//NxHsOZSbxip9xXRPVh+CzqRAtdkufZqtt95fmbCmlrGZmV8zLTSJVheK0y0RuX6/n/5aC2DwfXoQLNgea0wl+zf7dkf/2z2jX4lxko4r3SHWY6uaBksR+95xW9W/EdI1+P2AxPW1LIcZjm6onuwHL1nbFa0bB09JEdXKfT73m8cLEfvGR1VIE6zjh6JWmXUtglvfv380fDD7Xa7p/cfXv6vJ1nSH4ybv/u7warGeLVvGqz2K6EhK68g66E1sIx96zf47H7o7iQr+3o4Mlunn86EnsvS7fSq10p4uhh6ztV45nVdEk+z6GmT0dLnaoahlzUYsjI67UWnaevVD6tWGS2dx6uOE5Yhq/yz8MGB61z7pCqvpfN4NS5Ynoi1f3heGa/LA5pUpbb0fHFwRLA0q6TmY79OFbAMqdVut3u362n/9fPRnEV2z315sFw6VdW+571K+05YhqxJXBkvkSppGTVejQiWZkFhy8BaDbqswbXvMIN951pt8/YyLsuCGpb+F15tE6yj9GoWZLeMXQZHT1gWQ6hqP6RWW77jqCEL8lqGL4MbBMtiCAUsWyyD20xYmgWpLdvVapuVULMgqWXTWm12hqVZkM6yda22PHT3oiHktd+iVoHuS+hFQ4hs2ehlwUDBshhCCkuAZTDEhKVZENwSplbbB0uzILIlUq1CBEuzIKYlWK2iBEuzIJolXq0CBUuzII4lZK1iBUuzIIIlaq0GvUXyrU7vW+G9wGGTi61C1SrchHXu7yjIRWtQ2BK+VkGDpVkw2JKhVnGDpVkwzJKkVkHPsI645T3MecSeMliO4WHywSrBSviSY3hoK2Ot0gRLs6ChpLVKsxJeuETLVVpwvVevEMpSq3zBOnBlKUw1WOVbCV9ypAUT1irrhHVgPYQZ1sAiwTqwHkL5wapOsIxaUH6wKhWsA6MWVB2sCgbLqAW7ooNVzWAdOIxnTkvpVCW+rOGyV/+FvKMWtS0T1KrmhPXMqMUMljlSVT9Y55rlt3moYTnzTrxVa1U/WAeyRTHLfKmaKFgHskUBy6ypmi5YB7JFUsvcqZo0WBea5WyLmC68xr2fqVaTButAtohPqo7MG6wD2SImqXrV7ME6kC3ikKoLBOuqbDneorfLv4wx21nVOYJ1TLYYTKquJ1hn2RPpzfZ3K8H6DQMXzRmp7iZYDbLlhItr/PYtQxxU/ZZg3Ua5uJVONSRY95AtriFVzQnWQ5SLUzrVj2CNyNbB+uVTi89GRFe+pa1TqgcJVkvKNRudGkywtiyXsSuj6+8PYJ5qTrD6Uq4ydCoCwQpXLmNXHDfdbMk8NYBgRY+Xfo106+3gRGowwcpULvHq4Y57VurUVgQrcbwOXC1xk7tvqStSEQhWqXgdSFirO36LVDSCVb9f8yTswTwpVHyCNV28srfs8SodMUYlIljpNU/YhlFrHqNT8pSaYFUzoF+5KFQlgjWFSSqmTeUJ1uzStUyVZiZYBIqaGHGZYAFpvN36AQBcS7CANAQLSEOwgDQEC0hDsIA0BAtIQ7CANAQLSEOwgDQEC0hDsIA0BAtIQ7CANAQLSEOwgDQEC0hDsIBdFv8DhJE30LllfYgAAAAASUVORK5CYII=</file>
+
+    <drag>
+      <no>1</no>
+      <text>Nucleus</text>
+      <noofdrags>1</noofdrags>
+    </drag>
+    <drag>
+      <no>2</no>
+      <text>Wall</text>
+      <infinite/>
+      <noofdrags>1</noofdrags>
+    </drag>
+    <drag>
+      <no>3</no>
+      <text>Spare</text>
+      <noofdrags>2</noofdrags>
+    </drag>
+    <drop>
+      <no>1</no>
+      <shape>circle</shape>
+      <coords>200,130;40</coords>
+      <choice>1</choice>
+    </drop>
+    <drop>
+      <no>2</no>
+      <shape>rectangle</shape>
+      <coords>0,0;400,20</coords>
+      <choice>2</choice>
+    </drop>
+    <drop>
+      <no>3</no>
+      <shape>polygon</shape>
+      <coords>0,240;40,260;0,260</coords>
+      <choice>2</choice>
+    </drop>
+    <hint format="html">
+      <text>Try the middle.</text>
+      <shownumcorrect/>
+      <clearwrong/>
+      <options>1</options>
+    </hint>
+    <hint format="html">
+      <text>Last try.</text>
+    </hint>
+  </question>
+
+</quiz>

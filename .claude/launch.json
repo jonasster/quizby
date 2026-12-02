@@ -1,0 +1,7 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    { "name": "server", "runtimeExecutable": "pnpm", "runtimeArgs": ["--filter", "@quizby/server", "start"], "port": 3101 },
+    { "name": "editor", "runtimeExecutable": "pnpm", "runtimeArgs": ["--filter", "@quizby/editor", "dev"], "port": 5180 }
+  ]
+}

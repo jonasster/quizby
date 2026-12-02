@@ -1,0 +1,19 @@
+#!/usr/bin/env bash
+# Builds the text-gaps reference quiz in Moodle 4.5 (the layout quizby writes), backs it up and unpacks it
+# into spike/out/reference-text-<v>/.
+set -euo pipefail
+HERE="$(cd "$(dirname "$0")" && pwd)"
+source "$(cd "$(dirname "$0")" && pwd)/base.sh"
+OUT="$HERE/../../spike/out"
+for v in ${VERSIONS:-405}; do
+  mkdir -p "$BASE/moodle-$v/quizby/assets"
+  cp "$HERE/make_reference_text.php" "$BASE/moodle-$v/quizby/"
+  cp "$HERE/../../spike/mbz/assets/"*.png "$BASE/moodle-$v/quizby/assets/"
+  bash "$HERE/moodle.sh" php "$v" quizby/make_reference_text.php /tmp/reference-text.mbz /tmp/reference-text.xml 2>&1 | grep -v "controller\|^$" | tail -5
+  export COMPOSE_PROJECT_NAME="$PROJECT$v" MOODLE_DOCKER_WWWROOT="$BASE/moodle-$v" MOODLE_DOCKER_DB=pgsql
+  "$BASE/moodle-docker/bin/moodle-docker-compose" cp webserver:/tmp/reference-text.mbz "$OUT/reference-text-$v.mbz" >/dev/null 2>&1
+  "$BASE/moodle-docker/bin/moodle-docker-compose" cp webserver:/tmp/reference-text.xml "$OUT/reference-text-$v.xml" >/dev/null 2>&1
+  rm -rf "$OUT/reference-text-$v" && mkdir -p "$OUT/reference-text-$v"
+  (cd "$OUT/reference-text-$v" && (unzip -q "../reference-text-$v.mbz" 2>/dev/null || tar -xzf "../reference-text-$v.mbz"))
+  find "$OUT/reference-text-$v" -type f | sed "s#$OUT/##" | sort
+done

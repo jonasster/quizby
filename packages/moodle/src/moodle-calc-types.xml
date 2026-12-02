@@ -1,0 +1,331 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+<!-- question: 1222  -->
+  <question type="calculated">
+    <name>
+      <text>Perimeter</text>
+    </name>
+    <questiontext format="html">
+      <text><![CDATA[<p>A rectangle is {a} cm by {b} cm. What is its perimeter?</p>]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text></text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <synchronize>0</synchronize>
+    <single>0</single>
+    <answernumbering>abc</answernumbering>
+    <shuffleanswers>1</shuffleanswers>
+    <correctfeedback>
+      <text></text>
+    </correctfeedback>
+    <partiallycorrectfeedback>
+      <text></text>
+    </partiallycorrectfeedback>
+    <incorrectfeedback>
+      <text></text>
+    </incorrectfeedback>
+<answer fraction="100">
+<text>2*({a}+{b})</text>
+    <tolerance>0.01</tolerance>
+    <tolerancetype>1</tolerancetype>
+    <correctanswerformat>1</correctanswerformat>
+      <correctanswerlength>2</correctanswerlength>
+      <feedback format="html">
+        <text>Yes.</text>
+      </feedback>
+    </answer>
+<answer fraction="50">
+<text>{a}+{b}</text>
+    <tolerance>0.01</tolerance>
+    <tolerancetype>1</tolerancetype>
+    <correctanswerformat>1</correctanswerformat>
+      <correctanswerlength>2</correctanswerlength>
+      <feedback format="html">
+        <text>Half of it.</text>
+      </feedback>
+    </answer>
+    <unitgradingtype>0</unitgradingtype>
+    <unitpenalty>0.1000000</unitpenalty>
+    <showunits>3</showunits>
+    <unitsleft>0</unitsleft>
+<units>
+  <unit>
+    <multiplier>1</multiplier>
+    <unit_name>cm</unit_name>
+  </unit>
+</units>
+<dataset_definitions>
+<dataset_definition>
+    <status><text>private</text>
+</status>
+    <name><text>a</text>
+</name>
+    <type>calculated</type>
+    <distribution><text>uniform</text>
+</distribution>
+    <minimum><text>1</text>
+</minimum>
+    <maximum><text>10</text>
+</maximum>
+    <decimals><text>1</text>
+</decimals>
+    <itemcount>3</itemcount>
+    <dataset_items>
+        <dataset_item>
+           <number>1</number>
+           <value>2.5</value>
+        </dataset_item>
+        <dataset_item>
+           <number>2</number>
+           <value>7.1</value>
+        </dataset_item>
+        <dataset_item>
+           <number>3</number>
+           <value>4.0</value>
+        </dataset_item>
+    </dataset_items>
+    <number_of_items>3</number_of_items>
+</dataset_definition>
+<dataset_definition>
+    <status><text>shared</text>
+</status>
+    <name><text>b</text>
+</name>
+    <type>calculated</type>
+    <distribution><text>uniform</text>
+</distribution>
+    <minimum><text>1</text>
+</minimum>
+    <maximum><text>10</text>
+</maximum>
+    <decimals><text>1</text>
+</decimals>
+    <itemcount>3</itemcount>
+    <dataset_items>
+        <dataset_item>
+           <number>1</number>
+           <value>3.2</value>
+        </dataset_item>
+        <dataset_item>
+           <number>2</number>
+           <value>1.9</value>
+        </dataset_item>
+        <dataset_item>
+           <number>3</number>
+           <value>8.8</value>
+        </dataset_item>
+    </dataset_items>
+    <number_of_items>3</number_of_items>
+</dataset_definition>
+</dataset_definitions>
+    <hint format="html">
+      <text>Add all four sides.</text>
+    </hint>
+  </question>
+
+<!-- question: 1224  -->
+  <question type="calculatedmulti">
+    <name>
+      <text>Square</text>
+    </name>
+    <questiontext format="html">
+      <text><![CDATA[<p>What is {x} squared?</p>]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text></text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <synchronize>0</synchronize>
+    <single>1</single>
+    <answernumbering>abc</answernumbering>
+    <shuffleanswers>1</shuffleanswers>
+    <correctfeedback>
+      <text>Right.</text>
+    </correctfeedback>
+    <partiallycorrectfeedback>
+      <text>Partly.</text>
+    </partiallycorrectfeedback>
+    <incorrectfeedback>
+      <text>No.</text>
+    </incorrectfeedback>
+<answer fraction="100" format="plain_text">
+<text>{={x}*{x}}</text>
+    <tolerance>0.01</tolerance>
+    <tolerancetype>1</tolerancetype>
+    <correctanswerformat>1</correctanswerformat>
+      <correctanswerlength>2</correctanswerlength>
+      <feedback format="html">
+        <text>Yes.</text>
+      </feedback>
+    </answer>
+<answer fraction="0" format="plain_text">
+<text>{={x}*2}</text>
+    <tolerance>0.01</tolerance>
+    <tolerancetype>1</tolerancetype>
+    <correctanswerformat>1</correctanswerformat>
+      <correctanswerlength>2</correctanswerlength>
+      <feedback format="html">
+        <text>That doubles it.</text>
+      </feedback>
+    </answer>
+<answer fraction="0" format="plain_text">
+<text>{={x}+{x}+1}</text>
+    <tolerance>0.01</tolerance>
+    <tolerancetype>1</tolerancetype>
+    <correctanswerformat>1</correctanswerformat>
+      <correctanswerlength>2</correctanswerlength>
+      <feedback format="html">
+        <text></text>
+      </feedback>
+    </answer>
+<dataset_definitions>
+<dataset_definition>
+    <status><text>private</text>
+</status>
+    <name><text>x</text>
+</name>
+    <type>calculatedsimple</type>
+    <distribution><text>uniform</text>
+</distribution>
+    <minimum><text>2</text>
+</minimum>
+    <maximum><text>9</text>
+</maximum>
+    <decimals><text>0</text>
+</decimals>
+    <itemcount>3</itemcount>
+    <dataset_items>
+        <dataset_item>
+           <number>1</number>
+           <value>3</value>
+        </dataset_item>
+        <dataset_item>
+           <number>2</number>
+           <value>4</value>
+        </dataset_item>
+        <dataset_item>
+           <number>3</number>
+           <value>5</value>
+        </dataset_item>
+    </dataset_items>
+    <number_of_items>3</number_of_items>
+</dataset_definition>
+</dataset_definitions>
+  </question>
+
+<!-- question: 1223  -->
+  <question type="calculatedsimple">
+    <name>
+      <text>Speed</text>
+    </name>
+    <questiontext format="html">
+      <text><![CDATA[<p>A car drives {d} km in {t} hours. How fast, in km/h?</p>]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text></text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <synchronize>0</synchronize>
+    <single>0</single>
+    <answernumbering>abc</answernumbering>
+    <shuffleanswers>0</shuffleanswers>
+    <correctfeedback>
+      <text></text>
+    </correctfeedback>
+    <partiallycorrectfeedback>
+      <text></text>
+    </partiallycorrectfeedback>
+    <incorrectfeedback>
+      <text></text>
+    </incorrectfeedback>
+<answer fraction="100">
+<text>{d}/{t}</text>
+    <tolerance>2</tolerance>
+    <tolerancetype>2</tolerancetype>
+    <correctanswerformat>2</correctanswerformat>
+      <correctanswerlength>3</correctanswerlength>
+      <feedback format="html">
+        <text></text>
+      </feedback>
+    </answer>
+    <unitgradingtype>0</unitgradingtype>
+    <unitpenalty>0.1000000</unitpenalty>
+    <showunits>3</showunits>
+    <unitsleft>0</unitsleft>
+<dataset_definitions>
+<dataset_definition>
+    <status><text>private</text>
+</status>
+    <name><text>d</text>
+</name>
+    <type>calculatedsimple</type>
+    <distribution><text>uniform</text>
+</distribution>
+    <minimum><text>50</text>
+</minimum>
+    <maximum><text>250</text>
+</maximum>
+    <decimals><text>0</text>
+</decimals>
+    <itemcount>3</itemcount>
+    <dataset_items>
+        <dataset_item>
+           <number>1</number>
+           <value>120</value>
+        </dataset_item>
+        <dataset_item>
+           <number>2</number>
+           <value>95</value>
+        </dataset_item>
+        <dataset_item>
+           <number>3</number>
+           <value>210</value>
+        </dataset_item>
+    </dataset_items>
+    <number_of_items>3</number_of_items>
+</dataset_definition>
+<dataset_definition>
+    <status><text>private</text>
+</status>
+    <name><text>t</text>
+</name>
+    <type>calculatedsimple</type>
+    <distribution><text>uniform</text>
+</distribution>
+    <minimum><text>1</text>
+</minimum>
+    <maximum><text>4</text>
+</maximum>
+    <decimals><text>1</text>
+</decimals>
+    <itemcount>3</itemcount>
+    <dataset_items>
+        <dataset_item>
+           <number>1</number>
+           <value>1.5</value>
+        </dataset_item>
+        <dataset_item>
+           <number>2</number>
+           <value>2.0</value>
+        </dataset_item>
+        <dataset_item>
+           <number>3</number>
+           <value>3.5</value>
+        </dataset_item>
+    </dataset_items>
+    <number_of_items>3</number_of_items>
+</dataset_definition>
+</dataset_definitions>
+  </question>
+
+</quiz>
