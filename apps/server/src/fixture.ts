@@ -14,23 +14,38 @@ import { localStorage } from './storage-node';
  * exported as .mbz. The Moodle restore test restores it next to the hand-built fixture, so what a
  * teacher downloads from Quizby is what gets tested.
  */
-export async function appQuizMbz(): Promise<{ mbz: Uint8Array; xml: string; title: string; contents: Record<string, QuestionContent> }> {
+/** How the fixture reaches a server: a request function plus an author account on it. */
+export interface FixtureTarget {
+  request: (url: string, init: RequestInit) => Promise<Response>;
+  email: string;
+  password: string;
+}
+
+/** An in-memory server with one author, the default target. */
+async function memoryTarget(storageDir: string): Promise<FixtureTarget> {
+  const db = await openDb(':memory:');
+  const password = 'fixture-password-123';
+  await db.insert(users).values({ id: 'u1', email: 'fixture@example.test', name: 'Fixture', role: 'author', passwordHash: await hashPassword(password), createdAt: Date.now() });
+  const deps = nodeDeps(db, localStorage(storageDir));
+  const app = buildApp(async (c, next) => {
+    c.set('db', deps.db);
+    c.set('storage', deps.storage);
+    c.set('config', deps.config);
+    await next();
+  });
+  return { request: async (url, init) => app.request(url, init), email: 'fixture@example.test', password };
+}
+
+/** Pass a target to build the same quiz on a running server (a local Worker, a deployed copy). */
+export async function appQuizMbz(target?: FixtureTarget): Promise<{ mbz: Uint8Array; xml: string; title: string; contents: Record<string, QuestionContent> }> {
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'quizby-fixture-'));
   try {
-    const db = await openDb(':memory:');
-    const password = 'fixture-password-123';
-    await db.insert(users).values({ id: 'u1', email: 'fixture@example.test', name: 'Fixture', role: 'author', passwordHash: await hashPassword(password), createdAt: Date.now() });
-    const deps = nodeDeps(db, localStorage(tmp));
-    const app = buildApp(async (c, next) => {
-      c.set('db', deps.db);
-      c.set('storage', deps.storage);
-      c.set('config', deps.config);
-      await next();
-    });
-    const login = await app.request('/api/auth/login', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ email: 'fixture@example.test', password }) });
+    const { request, email, password } = target ?? (await memoryTarget(tmp));
+    const login = await request('/api/auth/login', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ email, password }) });
+    if (!login.ok) throw new Error(`login: ${login.status} ${await login.text()}`);
     const cookie = login.headers.get('set-cookie')!.split(';')[0];
     const call = async (method: string, url: string, body?: unknown) => {
-      const r = await app.request(url, { method, headers: { cookie, 'content-type': 'application/json' }, body: body === undefined ? undefined : JSON.stringify(body) });
+      const r = await request(url, { method, headers: { cookie, 'content-type': 'application/json' }, body: body === undefined ? undefined : JSON.stringify(body) });
       if (!r.ok) throw new Error(`${method} ${url}: ${r.status} ${await r.text()}`);
       return r;
     };
@@ -149,7 +164,7 @@ export async function appQuizMbz(): Promise<{ mbz: Uint8Array; xml: string; titl
     }
     // Pass 10: image questions on the test picture (400 × 260), uploaded as the editor does
     const png = fs.readFileSync(path.join(import.meta.dirname, '../../../spike/mbz/assets/dd-background.png'));
-    const up = await app.request(`/api/banks/${got.bank.id}/media`, { method: 'POST', headers: { cookie, 'content-type': 'image/png', 'x-filename': 'cell-picture.png' }, body: png });
+    const up = await request(`/api/banks/${got.bank.id}/media`, { method: 'POST', headers: { cookie, 'content-type': 'image/png', 'x-filename': 'cell-picture.png' }, body: png });
     if (!up.ok) throw new Error(`upload: ${up.status} ${await up.text()}`);
     const { media: pic } = await up.json();
     const background = { mediaId: pic.id, filename: pic.filename };

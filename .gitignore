@@ -10,3 +10,7 @@ test-results/
 
 # Private notes (roadmap, reference illustrations): kept locally, not published
 docs/private/
+
+# Cloudflare Workers local state and secrets
+.wrangler/
+.dev.vars

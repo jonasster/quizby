@@ -11,6 +11,8 @@
     "start": "pnpm --filter @quizby/server start",
     "test": "vitest run",
     "typecheck": "pnpm -r typecheck",
+    "dev:cf": "pnpm build && pnpm --filter @quizby/server exec wrangler dev",
+    "deploy:cf": "pnpm build && pnpm --filter @quizby/server exec wrangler deploy",
     "moodle:test": "tsx scripts/moodle-restore-test.ts",
     "moodle:calc": "tsx scripts/calc-probe.ts"
   },

@@ -1,0 +1,29 @@
+# Quizby with Docker (see docs/SELF-HOSTING.md):
+#   cp .env.example .env    # then edit it
+#   docker compose up -d --build                  # build it from this folder
+#   docker compose pull && docker compose up -d   # or run a published release
+name: quizby
+
+services:
+  app:
+    # A published release; set QUIZBY_VERSION in .env to pin one (e.g. 0.1.0).
+    image: ghcr.io/jonasster/quizby:${QUIZBY_VERSION:-latest}
+    # Used by `docker compose up --build` to build the same image from source instead.
+    build: .
+    restart: unless-stopped
+    environment:
+      HOST: 0.0.0.0
+      PORT: "3101"
+      DATA_DIR: ./data
+      ADMIN_EMAIL: ${ADMIN_EMAIL:-admin@example.com}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-}
+      COOKIE_SECURE: ${COOKIE_SECURE:-false}
+    ports:
+      # Only reachable from this machine by default; put a reverse proxy with HTTPS in front.
+      - "${BIND_ADDRESS:-127.0.0.1}:${HOST_PORT:-3101}:3101"
+    volumes:
+      - quizby-data:/app/apps/server/data
+
+volumes:
+  # The SQLite database and uploaded images. Back this up.
+  quizby-data:

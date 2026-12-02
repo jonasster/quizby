@@ -1,0 +1,27 @@
+// Cloudflare deployment: the API runs as a Worker, the editor as static assets,
+// the database in D1 and uploaded media in R2 (both in the EU jurisdiction).
+// Deploy with `pnpm deploy:cf` from the repository root (see docs/SELF-HOSTING.md).
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "quizby",
+  "main": "src/worker.ts",
+  "compatibility_date": "2026-12-01",
+  // Serve it on your own domain: "routes": [{ "pattern": "quizzes.example.org", "custom_domain": true }],
+  "workers_dev": false,
+  "preview_urls": false,
+  "assets": {
+    "directory": "../editor/dist",
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*"]
+  },
+  "d1_databases": [{ "binding": "DB", "database_name": "quizby", "jurisdiction": "eu" }],
+  "r2_buckets": [{ "binding": "MEDIA", "bucket_name": "quizby-media", "jurisdiction": "eu" }],
+  // ADMIN_EMAIL and ADMIN_PASSWORD are secrets (wrangler secret put …), used once to create the first admin.
+  "secrets": { "required": ["ADMIN_EMAIL", "ADMIN_PASSWORD"] },
+  "observability": {
+    "enabled": true,
+    "head_sampling_rate": 1,
+    "traces": { "enabled": true }
+  }
+}

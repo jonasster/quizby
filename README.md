@@ -13,7 +13,11 @@ Before v1, and changing fast. What works today:
 - A student preview that grades the way Moodle does.
 - Export as a quiz backup (`.mbz`) or Moodle XML, checked by restoring on real Moodle 4.5 and 5.3 in CI. Import from Moodle XML.
 
-Still to come: importing quiz backups, importing from Word, text and spreadsheets, shared banks and review, and hosted deployment (Docker and Cloudflare Workers).
+Still to come: importing quiz backups, importing from Word, text and spreadsheets, and shared banks and review.
+
+## Run your own
+
+Quizby runs on a server you control: with Docker Compose, directly on Node.js, or on Cloudflare Workers with D1 and R2. There is no public sign-up; admins create the accounts. See [docs/SELF-HOSTING.md](docs/SELF-HOSTING.md). What changed in each release is in the [changelog](CHANGELOG.md).
 
 ## Develop
 
